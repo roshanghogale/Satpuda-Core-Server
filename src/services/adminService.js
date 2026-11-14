@@ -10,6 +10,7 @@ import {
   mirrorLicenceToCompanions,
 } from './licenseService.js';
 import { ensureWholesaleCompanion, switchOffCompanion, storeKindOf } from './wholesaleStore.js';
+import { withDocExtras } from './docExtras.js';
 import {
   generateAndroidKey,
   slugifyStoreId,
@@ -1059,12 +1060,17 @@ export async function listCustomers(storePk, {
   params.push(lim);
   params.push(off);
   const { rows } = await query(
-    `SELECT local_id AS id, name, phone, address, total_due, total_credit, created_at
+    `SELECT local_id AS id, name, phone, address, total_due, total_credit, created_at,
+            extra_fields
      FROM customers WHERE ${where}
      ORDER BY ${orderBy(CUSTOMER_SORTS, sort, 'name')}
      LIMIT $${params.length - 1} OFFSET $${params.length}`,
     params
   );
+  // A wholesale party's own fields (party_type, rate_tier, credit terms, DL numbers) are kept
+  // in extra_fields: an Online PC's party list sorts medicals first and shows the party type
+  // from them (Nov 2026). Spread as plain keys, the way every pulled document carries them.
+  const docs = rows.map(withDocExtras);
   const filterParams = params.slice(0, -2);
   const withSummary = wantSummary(include_summary);
   const [total, summary] = await Promise.all([
@@ -1079,7 +1085,7 @@ export async function listCustomers(storePk, {
     }),
     withSummary ? partyRangeSummary('customers', where, filterParams) : null,
   ]);
-  return { rows, total, ...(withSummary ? { summary } : {}) };
+  return { rows: docs, total, ...(withSummary ? { summary } : {}) };
 }
 
 export async function listSuppliers(storePk, {

@@ -12,6 +12,7 @@ import { query } from '../db/pool.js';
 import { inventoryCounts } from '../services/webStore.js';
 import { withDocExtras } from '../services/docExtras.js';
 import * as dmRules from '../services/doctorMarginRulesStore.js';
+import * as dmBooks from '../services/doctorMarginBooks.js';
 
 const router = Router();
 router.use(requireStore);
@@ -167,6 +168,22 @@ router.get('/customers', asyncHandler(async (req, res) => {
  */
 router.get('/reports/doctor-margin/by-rules', asyncHandler(async (req, res) => {
   ok(res, await dmRules.report(await storePk(req), req.query));
+}));
+
+/**
+ * The PC's Doctor reports on an Online store (owner, 4 Nov 2026): the period's doctor bills with
+ * their lines, returns, medicines and purchase lines (?from&to), the New report box's lists, and
+ * a medicine's batches (?type&find, the rules' own pick list). The PC runs its own report over
+ * them (core/doctor_margin_saved.py). Read only.
+ */
+router.get('/reports/doctor-margin/books', asyncHandler(async (req, res) => {
+  ok(res, await dmBooks.books(await storePk(req), req.query));
+}));
+router.get('/reports/doctor-margin/options', asyncHandler(async (req, res) => {
+  ok(res, await dmBooks.options(await storePk(req)));
+}));
+router.get('/reports/doctor-margin/products', asyncHandler(async (req, res) => {
+  ok(res, await dmRules.ruleProducts(await storePk(req), req.query));
 }));
 
 router.get('/doctors', asyncHandler(async (req, res) => {
