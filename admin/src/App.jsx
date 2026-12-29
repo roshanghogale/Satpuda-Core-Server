@@ -65,6 +65,7 @@ function labelCells(root) {
     if (!names.length) return;
     t.querySelectorAll('tbody tr').forEach((tr) => {
       [...tr.children].forEach((td, i) => {
+        if (td.hasAttribute('colspan')) return; // a heading or "nothing here" row, not a value
         if (names[i] && td.getAttribute('data-label') !== names[i]) td.setAttribute('data-label', names[i]);
       });
     });
@@ -94,8 +95,8 @@ function Shell({ admin, onLogout, children }) {
         <NavLink className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`} to="/stores">
           Stores
         </NavLink>
-        <NavLink className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`} to="/trials">
-          Trials
+        <NavLink className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`} to="/demos">
+          Demos
         </NavLink>
         <NavLink className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`} to="/master-medicines">
           Master medicines
@@ -153,7 +154,8 @@ export default function App() {
         <Route path="/" element={<Overview />} />
         <Route path="/stores" element={<Stores />} />
         <Route path="/stores/:id" element={<StoreDetail />} />
-        <Route path="/trials" element={<Trials />} />
+        <Route path="/demos" element={<Trials />} />
+        <Route path="/trials" element={<Navigate to="/demos" replace />} />
         <Route path="/master-medicines" element={<MasterMedicines />} />
         <Route path="/demo-logins" element={<DemoLogins />} />
         <Route path="/master-list-check" element={<MasterReview />} />
