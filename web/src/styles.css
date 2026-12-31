@@ -86,6 +86,31 @@ input.num { width: 72px; text-align: right; padding: 4px 6px; }
 .picker { position: relative; }
 .dropdown { position: absolute; top: 100%; left: 0; right: 0; background: var(--card); border: 1px solid var(--line); border-radius: 6px; z-index: 20; max-height: 320px; overflow: auto; box-shadow: 0 8px 24px rgba(0,0,0,.15); }
 .dropdown.wide { min-width: min(560px, 90vw); }
+/* The medicine list of a bill (retail, wholesale, purchase): bigger than the other pickers
+   (owner, 30 Dec 2026) — wider, taller, larger letters, taller rows, so the right batch is
+   read at arm's length. The box itself is unchanged. */
+.dropdown.meds { min-width: min(880px, 96vw); max-height: min(62vh, 640px); font-size: 16px; border-radius: 8px; box-shadow: 0 12px 32px rgba(0,0,0,.22); }
+.dropdown.meds button { padding: 11px 14px; gap: 3px; border-bottom: 1px solid var(--line); }
+.dropdown.meds button:last-child { border-bottom: none; }
+.dropdown.meds button strong { font-size: 17px; }
+.dropdown.meds button .small { font-size: 14px; }
+.dropdown.meds button.hi { box-shadow: inset 3px 0 0 var(--accent); }
+/* Reports > Top Selling (30 Dec 2026) */
+.tsw-tabs { margin-bottom: 10px; }
+.seg button.on { background: var(--hi); color: var(--accent); }
+.tsw-bar label { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--muted); }
+.tsw-table tr.tsw-row { cursor: pointer; }
+.tsw-table tr.tsw-row.open td { background: var(--hi); }
+.tsw-rank { display: inline-block; min-width: 24px; padding: 1px 6px; border-radius: 12px; text-align: center; font-weight: 700; font-size: 12px; background: var(--hi); color: var(--muted); }
+.tsw-rank.top1 { background: #fde68a; color: #7c4a03; }
+.tsw-rank.top2 { background: #e5e7eb; color: #374151; }
+.tsw-rank.top3 { background: #fed7aa; color: #7c2d12; }
+.tsw-share { display: inline-block; width: 60px; height: 8px; vertical-align: middle; background: var(--hi); border-radius: 4px; overflow: hidden; }
+.tsw-share i { display: block; height: 100%; background: var(--accent); }
+.tsw-sub > td { padding: 4px 8px 10px 8px; background: var(--hi); }
+.tsw-sub table.grid { margin-top: 0; background: var(--card); }
+.tsw-cheap td { font-weight: 600; }
+.tsw details.card summary { cursor: pointer; }
 .dropdown button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; padding: 7px 10px; border: none; background: none; text-align: left; cursor: pointer; }
 .dropdown button:hover, .dropdown button.hi { background: var(--hi); }
 

@@ -9,6 +9,7 @@ import * as users from '../services/webUsers.js';
 import * as store from '../services/webStore.js';
 import * as ws from '../services/webWholesale.js';
 import * as dmRules from '../services/doctorMarginRulesStore.js';
+import { topSelling } from '../services/webTopSelling.js';
 import { assertStoreAccess } from '../services/licenseService.js';
 import { companionOffered, findCompanion, storeKindOf } from '../services/wholesaleStore.js';
 import { query } from '../db/pool.js';
@@ -293,6 +294,10 @@ router.get('/reports', need('reports'), asyncHandler(async (req, res) => {
 }));
 router.get('/reports/register', need('reports'), asyncHandler(async (req, res) => {
   ok(res, await store.scheduleRegister(req.web.storePk, req.query));
+}));
+// Daily best selling products & supplier analysis (owner, 30 Dec 2026): the PC's Top Selling.
+router.get('/reports/top-selling', needAny('sales_view', 'reports'), asyncHandler(async (req, res) => {
+  ok(res, await topSelling(req.web.storePk, req.query));
 }));
 
 // ─── Wholesale store (owner, 18-19 Oct 2026): tax invoice, parties, print, reports ───

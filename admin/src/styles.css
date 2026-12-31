@@ -260,12 +260,15 @@ tr:hover td { background: var(--hover); }
 
 .tabs {
   display: flex;
+  flex-wrap: wrap;           /* 13 store tabs: the last ones (Sync, Web logins) went off a
+                                narrow window with no scrollbar (owner, 31 Dec 2026) */
   gap: 4px;
   margin-bottom: 16px;
   border-bottom: 1px solid var(--line);
 }
 .tab {
   padding: 10px 14px;
+  white-space: nowrap;
   color: var(--muted);
   cursor: pointer;
   border-bottom: 2px solid transparent;
@@ -380,6 +383,10 @@ tr:hover td { background: var(--hover); }
    but nothing below it. On a phone the data tables forced the whole page to
    scroll sideways, tap targets were mouse-sized, and inputs under 16px made
    iOS/Android zoom on focus. These rules make it usable on a handset. */
+
+/* Inline flex rows (panel headers, button rows) wrap instead of running off the page;
+   a panel's own table still scrolls inside the panel. */
+.main .panel > div[style*="display: flex"], .main .panel-h, .main .page-title, .main .topbar { flex-wrap: wrap; }
 
 /* Any table can scroll inside its own panel instead of stretching the page. */
 .panel { overflow-x: auto; -webkit-overflow-scrolling: touch; }

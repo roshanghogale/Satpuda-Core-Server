@@ -140,7 +140,7 @@ export function MedicineSearch({ mode = 'sellable', onPick, autoFocus, placehold
         }}
       />
       {rows.length > 0 && (
-        <div className="dropdown wide">
+        <div className="dropdown wide meds">
           {rows.map((r, i) => (
             <button type="button" key={r.id} className={i === hi ? 'hi' : ''} onMouseDown={() => pick(r)}>
               <span><strong>{r.name}</strong> {r.schedule ? <span className="tag">{r.schedule}</span> : null}</span>

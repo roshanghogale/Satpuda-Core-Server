@@ -2,10 +2,23 @@ import { useEffect, useState } from 'react';
 import { api, fmtDate, fmtExpiry, money, monthStartIso, qs, shortNo, todayIso } from '../api.js';
 import { printNow, useDebounced } from './common.jsx';
 import WholesaleReports from './WholesaleReports.jsx';
+import TopSelling from './TopSelling.jsx';
 
-/** The wholesale store reads its own reports (tax invoices: GST on top, no MRP). */
+/**
+ * The wholesale store reads its own reports (tax invoices: GST on top, no MRP). Both stores
+ * have the Top Selling report (30 Dec 2026) beside their figures.
+ */
 export default function Reports({ me }) {
-  return me.store_kind === 'wholesale' ? <WholesaleReports me={me} /> : <RetailReports me={me} />;
+  const [tab, setTab] = useState('figures');
+  return (
+    <div>
+      <div className="seg no-print tsw-tabs" role="group" aria-label="Report">
+        <button className={tab === 'figures' ? 'on' : ''} onClick={() => setTab('figures')}>{me.store_kind === 'wholesale' ? 'Wholesale reports' : 'Figures & registers'}</button>
+        <button className={tab === 'top' ? 'on' : ''} onClick={() => setTab('top')}>Top Selling</button>
+      </div>
+      {tab === 'top' ? <TopSelling me={me} /> : me.store_kind === 'wholesale' ? <WholesaleReports me={me} /> : <RetailReports me={me} />}
+    </div>
+  );
 }
 
 function RetailReports({ me }) {

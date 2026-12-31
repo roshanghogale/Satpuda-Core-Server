@@ -34,7 +34,7 @@ function MedicineSearch({ tier, onPick }) {
           if (e.key === 'Enter' && rows[hi]) { pick(rows[hi]); e.preventDefault(); }
         }} />
       {rows.length > 0 && (
-        <div className="dropdown wide">
+        <div className="dropdown wide meds">
           {rows.map((r, i) => (
             <button type="button" key={r.id} className={i === hi ? 'hi' : ''} onMouseDown={() => pick(r)}>
               <span><strong>{r.name}</strong></span>
